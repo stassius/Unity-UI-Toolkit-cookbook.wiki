@@ -14,4 +14,10 @@ This code also shifts the _container so it doesn't get clipped by the edge of th
             _container.style.left = coords.x;
             _container.style.top = coords.y;
         }
+
+        public Vector2 GetMousePosition(Vector2 mousePosition)
+        {
+            return new Vector2(mousePosition.x / Screen.width * _container.parent.layout.width, _container.parent.layout.height
+                       - _container.parent.layout.height * mousePosition.y / Screen.height);
+        }
 ````
