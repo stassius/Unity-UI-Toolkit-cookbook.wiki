@@ -31,7 +31,7 @@ public class Click : MouseManipulator
 ```
 Now you can catch any mouse click on any element:
 ```C#
-    element.AddManipulator(new Click(() => Debug.Log("Right click with shift"), MouseButton.RightMouse, EventModifiers.Shift));
-    element.AddManipulator(new Click(() => Debug.Log("Left click"), MouseButton.LeftMouse, EventModifiers.None));
-    element.AddManipulator(new Click(OnMiddleMouseClick(), MouseButton.MiddleMouse, EventModifiers.None));
+element.AddManipulator(new Click(() => Debug.Log("Right click with shift"), MouseButton.RightMouse, EventModifiers.Shift));
+element.AddManipulator(new Click(() => Debug.Log("Left click"), MouseButton.LeftMouse, EventModifiers.None));
+element.AddManipulator(new Click(OnMiddleMouseClick(), MouseButton.MiddleMouse, EventModifiers.None));
 ```
