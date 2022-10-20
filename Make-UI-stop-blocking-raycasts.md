@@ -1,4 +1,4 @@
-If you use the new input system and want to create in-game monitors for purely design reasons (like in-game displays from the render texture), you'll find that UI Document is still blocking the raycast, although it renders on the texture.
+If you use the new input system and want to create UI for purely design reasons (like in-game monitors with the render texture), you'll find that UI Document is still blocking the raycast, although it renders on the texture.
 
 To stop it doing this you have two options:
 1. Switch to the old input system
