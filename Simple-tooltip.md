@@ -56,9 +56,9 @@ public class ToolTipManipulator : Manipulator
 
 From now on when you want to add a tooltip to any visual element use this:
 ```C#
-       public static void AddTooltip(VisualElement element, VisualElement rootElement, string title, string description)
-        {
-            element.AddManipulator(new ToolTipManipulator(rootElement, title, description));
-        }
+public static void AddTooltip(VisualElement element, VisualElement rootElement, string title, string description)
+{
+  element.AddManipulator(new ToolTipManipulator(rootElement, title, description));
+}
 ```
 
