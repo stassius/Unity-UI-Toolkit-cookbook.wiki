@@ -1,19 +1,23 @@
-You can save the tooltip message to the existing tooltip field and split the header and the text of the tooltip by some characters ('&&')
-Next create a class derived from manipulator:
+To add a tooltip on any visualelement, first you need to create a class derived from manipulator:
 ```C#
 using UnityEngine.UIElements;
 
 public class ToolTipManipulator : Manipulator
 {
     private VisualElement _element;
+    private VisualElement _root;
     private Label _label;
     private Label _header;
-    public ToolTipManipulator(VisualElement root)
+    private string _title;
+    private string _description;
+    public ToolTipManipulator(VisualElement root, string title, string description)
     {
-// root is a fullscreen element containing a "tooltip" element. Inside "tooltip" there are two labels: "toolheader" for the header and "text" for description
-        _element = root.Q("tooltip");
+        _root = root;
+        _element = _root.Q("tooltip");
         _label = _element.Q<Label>("text");
         _header = _element.Q<Label>("toolheader");
+        _title = title;
+        _description = description;
         _element.style.visibility = Visibility.Hidden;
     }
 
@@ -31,11 +35,10 @@ public class ToolTipManipulator : Manipulator
 
     private void MouseIn(MouseEnterEvent e)
     {
-        _header.text = target.tooltip.Split("&&")[0];
-        _label.text = target.tooltip.Split("&&")[1];
+        _header.text = _title;
+        _label.text = _description;
 
         _element.style.left = target.worldBound.center.x + target.layout.width / 2 + 10;
-// Assume that the screen width is 1920. You can adjust the value here
         if (target.worldBound.center.x > 1650)
         {
             _element.style.left = target.worldBound.center.x - _element.layout.width - target.layout.width / 2 - 10;
@@ -54,10 +57,9 @@ public class ToolTipManipulator : Manipulator
 
 From now on when you want to add a tooltip to any visual element use this:
 ```C#
-        public static void AddTooltip(VisualElement element, VisualElement rootElement, string header, string description)
+       public static void AddTooltip(VisualElement element, VisualElement rootElement, string title, string description)
         {
-            element.tooltip = header + "&&" + description;
-            element.AddManipulator(new ToolTipManipulator(rootElement));
+            element.AddManipulator(new ToolTipManipulator(rootElement, title, description));
         }
 ```
 
