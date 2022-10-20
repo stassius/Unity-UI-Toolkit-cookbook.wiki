@@ -5,15 +5,14 @@ using UnityEngine.UIElements;
 public class ToolTipManipulator : Manipulator
 {
     private VisualElement _element;
-    private VisualElement _root;
     private Label _label;
     private Label _header;
     private string _title;
     private string _description;
+// root visual element should contain a "tooltip" element with "toolheader" and "text" labels in it.
     public ToolTipManipulator(VisualElement root, string title, string description)
     {
-        _root = root;
-        _element = _root.Q("tooltip");
+        _element = root.Q("tooltip");
         _label = _element.Q<Label>("text");
         _header = _element.Q<Label>("toolheader");
         _title = title;
