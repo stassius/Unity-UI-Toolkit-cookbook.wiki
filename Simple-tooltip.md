@@ -36,7 +36,7 @@ public class ToolTipManipulator : Manipulator
     {
         _header.text = _title;
         _label.text = _description;
-
+// This will move the tooltip to the left or right edge of the element. Assume the width of the screen is 1920
         _element.style.left = target.worldBound.center.x + target.layout.width / 2 + 10;
         if (target.worldBound.center.x > 1650)
         {
