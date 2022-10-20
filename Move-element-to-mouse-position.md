@@ -15,6 +15,7 @@ This code also shifts the _container so it doesn't get clipped by the edge of th
             _container.style.top = coords.y;
         }
 
+// _container's parent should be a fullscreen element
         public Vector2 GetMousePosition(Vector2 mousePosition)
         {
             return new Vector2(mousePosition.x / Screen.width * _container.parent.layout.width, _container.parent.layout.height
