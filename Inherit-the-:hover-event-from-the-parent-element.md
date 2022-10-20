@@ -1,4 +1,4 @@
-If you want child visual elements to catch the hover event from their parent element, do this in the .uss:
+If you want a child visual element to catch the hover event from its parent element, do this in the .uss:
 ````
 # Set the parent class
 .parent
