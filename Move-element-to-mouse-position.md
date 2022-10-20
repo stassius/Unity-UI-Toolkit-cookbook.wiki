@@ -1,5 +1,5 @@
 If you want to move a _container to the position of the cursor (for example for a context menu or a tooltip), do this.
-If the _container is already filled with content, you don't need to wait for a frame. Otherwise it's better to wait for one frame for the layout to recalculate.
+If the _container is already filled with content, you don't need to wait for a frame. If you fill it dynamically, it's better to wait for one frame for the layout to recalculate.
 This code also shifts the _container so it doesn't get clipped by the edge of the screen.
 ```C#
         private IEnumerator MoveToMousePosition()
