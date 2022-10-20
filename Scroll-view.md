@@ -1,6 +1,6 @@
 Automatically scroll down when new text is added:
 (_scroll is a reference to the ScrollView)
-     >    private IEnumerator Scroll()
+>    private IEnumerator Scroll()
 >         {
 >             yield return null;
 >             if (_scroll != null)
