@@ -15,4 +15,7 @@ public class DerivedVisualElement : VisualElement
 
 }
 ```
-After that your custom control will appear in the UI Builder in Library/Project/Custom Controls (C#)
+After that your custom control will appear in the UI Builder in Library/Project/Custom Controls (C#).
+Also you can put it in a hierarchy of folders by using namespace. For example: 
+``` namespace Game.UI```
+around the derived class will put it to the Game/UI folder in the Custom Controls.
