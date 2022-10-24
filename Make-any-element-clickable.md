@@ -35,3 +35,4 @@ element.AddManipulator(new Click(() => Debug.Log("Right click with shift"), Mous
 element.AddManipulator(new Click(() => Debug.Log("Left click"), MouseButton.LeftMouse, EventModifiers.None));
 element.AddManipulator(new Click(OnMiddleMouseClick, MouseButton.MiddleMouse, EventModifiers.None));
 ```
+Note that you can't reuse the Click object, you have to create a new one for each element even if the properties are the same. At least in the current version there is no multiple assigment option.
