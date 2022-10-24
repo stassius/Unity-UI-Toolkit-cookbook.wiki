@@ -14,6 +14,6 @@ public void AddFromTemplate()
     VisualElement newElement = _template.CloneTree();
 // Set up the new element
    _container.Add(newElement);
-// If you use some logic based on the layout properties, wait for one frame after that for layour to calculate
+// If you use some logic based on the layout properties, wait for one frame for layour to calculate
 }
 ```
