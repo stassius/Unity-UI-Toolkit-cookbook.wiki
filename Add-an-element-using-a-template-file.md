@@ -1,4 +1,4 @@
-To add an element (or multiple elements) from template and put it to a container do this:
+To create an element (or multiple elements) from template and put it to a container do this:
 ```C#
 [SerializeField] private UIDocument _document;
 [SerializeField] private VisualTreeAsset _template;
